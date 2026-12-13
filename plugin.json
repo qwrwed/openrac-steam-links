@@ -1,0 +1,10 @@
+{
+  "name": "OpenRAC Install Links",
+  "author": "qwrwed",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["openrac", "mods", "utility"],
+    "description": "Makes the Install buttons on openrac.dev work in Steam's browser: the mod opens in the OpenRAC launcher."
+  }
+}
