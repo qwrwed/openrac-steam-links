@@ -1,6 +1,6 @@
 {
   "name": "openrac-steam-links",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Decky plugin: makes the Install buttons on openrac.dev work in Steam's browser",
   "type": "module"
 }

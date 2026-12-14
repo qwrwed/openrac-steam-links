@@ -286,10 +286,12 @@ class Plugin:
         self.task = asyncio.get_event_loop().create_task(self._loop())
 
     async def _unload(self):
+        # Nothing here may wait. When Decky stops a plugin it closes its connection to the plugin
+        # process, and from then on Decky's reader for that connection loops without pausing, so an
+        # await that has to wait never resumes and Decky kills the plugin 5 s later. The process
+        # exits right after this, which closes Steam's debugging connections with it.
         if self.task:
             self.task.cancel()
-        for t in list(self.attached.values()):
+        for t in self.attached.values():
             t.cancel()
         self.attached.clear()
-        if self.session:
-            await self.session.close()
